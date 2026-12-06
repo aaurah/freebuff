@@ -1,0 +1,3 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {buildTestRepair} from './repair.mjs';
+test('repair retries and reports actual exit status',async()=>{let n=0;const result=await buildTestRepair({prompt:'x',model:'x',files:{},language:'javascript',entry:'main.js'},async()=>({'main.js':'x'}),async()=>({exitCode:++n===2?0:1,stderr:'failure'}));assert.equal(result.passed,true);assert.equal(result.attempts.length,2)});
+test('repair stops after three failures',async()=>{const result=await buildTestRepair({prompt:'x',model:'x',files:{},language:'python',entry:'main.py'},async()=>({'main.py':'x'}),async()=>({exitCode:1,stderr:'failure'}));assert.equal(result.passed,false);assert.equal(result.attempts.length,3)});

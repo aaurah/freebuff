@@ -1,0 +1,21 @@
+{
+  "name": "orahide",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "monaco-editor": "0.52.2",
+    "@xterm/xterm": "5.5.0",
+    "ws": "8.18.3"
+  },
+  "optionalDependencies": {
+    "@codebuff/sdk": "0.10.7"
+  }
+}
