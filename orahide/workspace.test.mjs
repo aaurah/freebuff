@@ -1,0 +1,5 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {readFile} from 'node:fs/promises';import {withWorkspace,validateFiles} from './workspace.mjs';import {commandArgs} from './runtime.mjs';import {buildProject} from './builder.mjs';
+test('nested files and cleanup',async()=>{let root;await withWorkspace({'src/main.js':'hello'},async r=>{root=r;assert.equal(await readFile(r+'/src/main.js','utf8'),'hello')});await assert.rejects(readFile(root+'/src/main.js'))});
+test('reject traversal and hidden files',()=>{for(const p of ['../x','/etc/passwd','a/../../b','.env','a\\b'])assert.throws(()=>validateFiles({[p]:'x'}))});
+test('fixed runtime commands',()=>{assert.deepEqual(commandArgs('python','src/main.py'),['python','/project/src/main.py']);assert.throws(()=>commandArgs('unknown','x'));assert.throws(()=>commandArgs('javascript','../x'))});
+test('builder validates model output',async()=>{assert.deepEqual(await buildProject({prompt:'hello',model:'x',files:{}},async()=> '{"index.html":"hello"}'),{'index.html':'hello'});await assert.rejects(buildProject({prompt:'x',model:'x',files:{}},async()=> '{"../x":"bad"}'))});
