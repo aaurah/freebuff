@@ -22,3 +22,7 @@ jobs:
       - run: npm install --ignore-scripts --workspaces=false
       - run: node --check server.mjs && node --check ai.mjs && node --check codebuff-agent.mjs
       - run: npm test
+      - run: docker pull node:22-alpine && docker pull python:3.12-alpine && docker pull alpine:3.21
+      - run: node --test docker.integration.test.mjs
+        env:
+          ORAHIDE_ENABLE_DOCKER: '1'
