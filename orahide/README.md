@@ -1,0 +1,3 @@
+# OrahIDE — milestone 1
+Standalone local browser workspace. Requires Node.js 22+. Run `cd orahide && npm start`, then open http://127.0.0.1:4173.
+Implemented: editable flat files, browser-local save, JSON export, sandboxed HTML preview and health endpoint. No dependencies or paid API required. Browser storage is not suitable for secrets. No authentication, remote shell, server execution, AI, collaboration or deployment yet. Do not expose this prototype publicly. Future work: Monaco, isolated runtime, Freebuff SDK integration, local models, Git, secrets, databases, collaboration and deployment. Preserve upstream licenses.
