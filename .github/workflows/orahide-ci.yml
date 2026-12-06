@@ -1,0 +1,24 @@
+name: OrahIDE verification
+on:
+  push:
+    branches: [feature/full-open-source-ide]
+    paths: ['orahide/**', '.github/workflows/orahide-ci.yml']
+  pull_request:
+    paths: ['orahide/**', '.github/workflows/orahide-ci.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: orahide
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --ignore-scripts --workspaces=false
+      - run: node --check server.mjs && node --check ai.mjs && node --check codebuff-agent.mjs
+      - run: npm test
