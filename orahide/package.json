@@ -1,6 +1,6 @@
 {
   "name": "orahide",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -9,5 +9,11 @@
   },
   "engines": {
     "node": ">=22"
+  },
+  "dependencies": {
+    "monaco-editor": "0.52.2"
+  },
+  "optionalDependencies": {
+    "@codebuff/sdk": "0.10.7"
   }
 }
