@@ -9,7 +9,7 @@ permissions:
   pages: write
   id-token: write
 concurrency:
-  group: orahide-pages
+  group: pages
   cancel-in-progress: false
 jobs:
   deploy:
@@ -39,3 +39,5 @@ jobs:
           path: site
       - uses: actions/deploy-pages@v4
         id: deployment
+
+# Redeploy after retiring competing Jekyll workflow.
