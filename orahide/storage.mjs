@@ -1,0 +1,3 @@
+import {mkdir,readFile,writeFile,rename} from 'node:fs/promises';import {join} from 'node:path';import {homedir} from 'node:os';import {randomUUID} from 'node:crypto';import {validateFiles} from './workspace.mjs';
+export async function saveProject(files,root=join(homedir(),'.orahide')){validateFiles(files);await mkdir(root,{recursive:true,mode:0o700});const temp=join(root,randomUUID()+'.tmp');await writeFile(temp,JSON.stringify(files),{mode:0o600,flag:'wx'});await rename(temp,join(root,'project.json'))}
+export async function loadProject(root=join(homedir(),'.orahide')){try{const files=JSON.parse(await readFile(join(root,'project.json'),'utf8'));validateFiles(files);return files}catch(e){if(e.code==='ENOENT')return null;throw e}}
